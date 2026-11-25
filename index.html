@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Luke Morris | Data Analytics Portfolio</title>
-  <meta name="description" content="Forecasting and predictive modeling projects by Luke Morris, Business Analytics and Marketing student at Trinity University.">
+  <meta name="description" content="Forecasting and predictive modeling projects by Luke Morris, Business Analytics student at Trinity University with minors in Data Science and Spanish.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@400;500;600&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
@@ -16,7 +16,7 @@
   <header class="hero wrap">
     <h1>Luke Morris</h1>
     <p class="lede">I build forecasts and predictive models, and I test each one against the simplest alternative before I trust it.</p>
-    <p class="meta">Business Analytics and Marketing at Trinity University, graduating May 2027. Looking for data analytics roles.</p>
+    <p class="meta">Business Analytics at Trinity University, with minors in Data Science and Spanish, graduating May 2027. Looking for data analytics roles.</p>
 
     <figure class="hero-chart wide" aria-labelledby="hero-cap">
       <div class="chart" id="gas-chart" role="img" aria-label="Line chart of weekly U.S. gasoline demand in 2026. My forecast tracks actual demand closely; the required baseline sits well above it all year."></div>
@@ -33,7 +33,7 @@
     <article class="project wrap" aria-labelledby="p1">
       <h2 id="p1">Forecasting weekly U.S. gasoline demand</h2>
       <p class="context">Sunoco LP case competition, fall 2026. Solo project in Python.</p>
-      <p>Sunoco buys fuel, sets inventory, and guides investors based on how much gasoline the country will use each week. The case supplied only the demand history, so I sourced every predictor myself: weather, prices, the economy, refinery activity, policy changes, and holiday travel. The forecasts were graded on 36 weeks of 2026 that no model had seen.</p>
+      <p>Sunoco buys fuel, sets inventory, and guides investors based on how much gasoline the country will use each week. The case supplied only the demand history, so I sourced every predictor myself: weather, prices, the economy, refinery activity, policy changes, and holiday travel, plus interaction terms between them. The forecasts were graded on 36 weeks of 2026 that no model had seen.</p>
 
       <dl class="compare">
         <div>
@@ -54,7 +54,7 @@
       <ul>
         <li>Shifted every predictor to the date it would actually have been published, so no model could see data from the future.</li>
         <li>Chose the final model on both 2025 accuracy and stability across earlier years. The model with the best 2025 score, XGBoost, was the least stable, and selecting on one year alone would have picked it.</li>
-        <li>Wrote recommendations for four groups at Sunoco, including when not to trust the forecast: it tracks demand levels well but calls week-to-week direction only 53% of the time.</li>
+        <li>Wrote recommendations for four stakeholder groups at Sunoco, from sales reps to executives, including when not to trust the forecast: it tracks demand levels well but calls week-to-week direction only 53% of the time.</li>
       </ul>
       <p class="links"><a href="https://github.com/lukegm503-prog/sunoco-gasoline-demand-forecast">Code and full write-up on GitHub</a></p>
     </article>
@@ -62,7 +62,7 @@
     <article class="project wrap" aria-labelledby="p2">
       <h2 id="p2">Predicting which admitted students will enroll</h2>
       <p class="context">Trinity University admissions data, about 15,000 admitted students from 2017 to 2021. Course project, later rebuilt.</p>
-      <p>Admissions offices need to know how many admitted students will actually enroll, and which ones are on the fence. I built the original model for a course, then rebuilt it after learning what it got wrong. The real data is confidential, so the public repo runs on a synthetic copy.</p>
+      <p>Admissions offices need to know how many admitted students will actually enroll, and which ones are on the fence. I trained a random forest to predict who would enroll and used feature importance to rank the applicant characteristics that predict it best. I built the original model for a course, then rebuilt it after learning what it got wrong. The real data is confidential, so the public repo runs on a synthetic copy.</p>
 
       <figure class="wide" aria-labelledby="dec-cap">
         <div class="chart" id="decile-chart" role="img" aria-label="Bar chart of the test set split into tenths by predicted likelihood. The top tenth enrolled at 77 percent, falling steadily to 1 percent in the bottom tenth, against 23 percent overall."></div>
@@ -97,8 +97,8 @@
 
     <section class="about wrap" aria-labelledby="about">
       <h2 id="about">About me</h2>
-      <p>I'm a Business Analytics and Marketing double major at Trinity University in San Antonio, with a minor in Data Science and the Google Data Analytics Certificate. I'm a marketing intern with Trinity's IT Services and previously interned with Proyde, a nonprofit in Madrid. I speak English and Spanish.</p>
-      <p>I work mostly in Python (pandas, scikit-learn, statsmodels, Prophet) and SQL (PostgreSQL), and I care most about the part of analytics that comes after the model: explaining what a number means, what it's being compared to, and when not to rely on it.</p>
+      <p>I'm a Business Analytics major at Trinity University in San Antonio, with minors in Data Science and Spanish. This summer I built forecasting models and a Streamlit dashboard for dairy farms in East Africa as a data and modeling intern at Dbuntu Labs. I also do social media analytics as a marketing intern with Trinity's IT Services, and I did the same for Proyde, a nonprofit in Madrid, while studying abroad. I speak English and Spanish.</p>
+      <p>I work mostly in Python and SQL, along with R, Power BI, and Tableau, and I care most about the part of analytics that comes after the model: explaining what a number means, what it's being compared to, and when not to rely on it.</p>
     </section>
   </main>
 
