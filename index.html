@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Luke Morris | Data Analytics Portfolio</title>
+  <meta name="description" content="Forecasting and predictive modeling projects by Luke Morris, Business Analytics and Marketing student at Trinity University.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@400;500;600&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#projects">Skip to projects</a>
+
+  <header class="hero wrap">
+    <h1>Luke Morris</h1>
+    <p class="lede">I build forecasts and predictive models, and I test each one against the simplest alternative before I trust it.</p>
+    <p class="meta">Business Analytics and Marketing at Trinity University, graduating May 2027. Looking for data analytics roles.</p>
+
+    <figure class="hero-chart wide" aria-labelledby="hero-cap">
+      <div class="chart" id="gas-chart" role="img" aria-label="Line chart of weekly U.S. gasoline demand in 2026. My forecast tracks actual demand closely; the required baseline sits well above it all year."></div>
+      <figcaption id="hero-cap">
+        <span class="key"><span class="swatch actual"></span>Actual weekly U.S. gasoline demand, 2026</span>
+        <span class="key"><span class="swatch model"></span>My forecast: <strong>2.34%</strong> average error</span>
+        <span class="key"><span class="swatch baseline"></span>Required baseline: <strong>7.16%</strong> average error</span>
+      </figcaption>
+      <details class="data"><summary>Show the numbers (thousand barrels per day)</summary><table id="gas-table"></table></details>
+    </figure>
+  </header>
+
+  <main id="projects">
+    <article class="project wrap" aria-labelledby="p1">
+      <h2 id="p1">Forecasting weekly U.S. gasoline demand</h2>
+      <p class="context">Sunoco LP case competition, fall 2026. Solo project in Python.</p>
+      <p>Sunoco buys fuel, sets inventory, and guides investors based on how much gasoline the country will use each week. The case supplied only the demand history, so I sourced every predictor myself: weather, prices, the economy, refinery activity, policy changes, and holiday travel. The forecasts were graded on 36 weeks of 2026 that no model had seen.</p>
+
+      <dl class="compare">
+        <div>
+          <dt>Average weekly error on the unseen 2026 weeks</dt>
+          <dd><span class="num">2.34%</span><span class="vs">vs. 7.16% for the required baseline</span></dd>
+        </div>
+        <div>
+          <dt>Typical miss in a week averaging 8.8 million barrels a day</dt>
+          <dd><span class="num">205K</span><span class="vs">barrels a day vs. 615K for the baseline</span></dd>
+        </div>
+        <div>
+          <dt>Models compared</dt>
+          <dd><span class="num">7</span><span class="vs">from linear regression to XGBoost and Prophet</span></dd>
+        </div>
+      </dl>
+
+      <h3>What I did</h3>
+      <ul>
+        <li>Shifted every predictor to the date it would actually have been published, so no model could see data from the future.</li>
+        <li>Chose the final model on both 2025 accuracy and stability across earlier years. The model with the best 2025 score, XGBoost, was the least stable, and selecting on one year alone would have picked it.</li>
+        <li>Wrote recommendations for four groups at Sunoco, including when not to trust the forecast: it tracks demand levels well but calls week-to-week direction only 53% of the time.</li>
+      </ul>
+      <p class="links"><a href="https://github.com/lukegm503-prog/sunoco-gasoline-demand-forecast">Code and full write-up on GitHub</a></p>
+    </article>
+
+    <article class="project wrap" aria-labelledby="p2">
+      <h2 id="p2">Predicting which admitted students will enroll</h2>
+      <p class="context">Trinity University admissions data, about 15,000 admitted students from 2017 to 2021. Course project, later rebuilt.</p>
+      <p>Admissions offices need to know how many admitted students will actually enroll, and which ones are on the fence. I built the original model for a course, then rebuilt it after learning what it got wrong. The real data is confidential, so the public repo runs on a synthetic copy.</p>
+
+      <figure class="wide" aria-labelledby="dec-cap">
+        <div class="chart" id="decile-chart" role="img" aria-label="Bar chart of the test set split into tenths by predicted likelihood. The top tenth enrolled at 77 percent, falling steadily to 1 percent in the bottom tenth, against 23 percent overall."></div>
+        <figcaption id="dec-cap">Test set of 5,143 admitted students, split into tenths by the model's predicted likelihood of enrolling. The dashed line is the overall rate.</figcaption>
+        <details class="data"><summary>Show the numbers</summary><table id="decile-table"></table></details>
+      </figure>
+
+      <dl class="compare">
+        <div>
+          <dt>Enrollment rate in the tenth rated most likely</dt>
+          <dd><span class="num">77%</span><span class="vs">vs. 23% across all admits</span></dd>
+        </div>
+        <div>
+          <dt>Share of all enrollees found in the top fifth</dt>
+          <dd><span class="num">55%</span><span class="vs">vs. 20% if chosen at random</span></dd>
+        </div>
+        <div>
+          <dt>Predicted class size</dt>
+          <dd><span class="num">1,125</span><span class="vs">vs. 1,170 who actually enrolled</span></dd>
+        </div>
+      </dl>
+
+      <h3>What I fixed in the rebuild</h3>
+      <ul>
+        <li>Found a field recorded after students declined: only 1 of 750 admits with it enrolled. Removing it lowered the score, but the original number wasn't one the model could achieve in practice.</li>
+        <li>Fixed category codes that differed between training and test data, and stopped tuning the model on the test set.</li>
+        <li>Recovered merit award data that the original lookup table dropped for 71% of students.</li>
+        <li>Tested the model without race, religion, sex, and ethnicity. Accuracy was unchanged, so the recommended version leaves them out.</li>
+      </ul>
+      <p class="links"><a href="https://github.com/lukegm503-prog/trinity-admissions-yield">Code and full write-up on GitHub</a></p>
+    </article>
+
+    <section class="about wrap" aria-labelledby="about">
+      <h2 id="about">About me</h2>
+      <p>I'm a Business Analytics and Marketing double major at Trinity University in San Antonio, with a minor in Data Science and the Google Data Analytics Certificate. I'm a marketing intern with Trinity's IT Services and previously interned with Proyde, a nonprofit in Madrid. I speak English and Spanish.</p>
+      <p>I work mostly in Python (pandas, scikit-learn, statsmodels, Prophet) and SQL (PostgreSQL), and I care most about the part of analytics that comes after the model: explaining what a number means, what it's being compared to, and when not to rely on it.</p>
+    </section>
+  </main>
+
+  <footer class="contact wrap" aria-labelledby="contact">
+    <h2 id="contact">Get in touch</h2>
+    <ul class="contact-links">
+      <li><a href="mailto:lukegm503@gmail.com">lukegm503@gmail.com</a></li>
+      <li><a href="https://www.linkedin.com/in/lukemorris503">LinkedIn</a></li>
+      <li><a href="https://github.com/lukegm503-prog">GitHub</a></li>
+    </ul>
+  </footer>
+
+  <div class="tooltip" id="tooltip" role="status" aria-live="polite" hidden></div>
+  <script src="charts.js" defer></script>
+</body>
+</html>

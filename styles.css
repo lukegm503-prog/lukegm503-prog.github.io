@@ -1,0 +1,128 @@
+:root {
+  --paper: #f6f7f5;
+  --ink: #172033;
+  --muted: #5b6472;
+  --rule: #d9dde0;
+  --model: #2a78d6;
+  --baseline: #b7791f;
+  --actual: #454c57;
+  --measure: 40rem;
+  --wide: 60rem;
+  --display: "IBM Plex Sans Condensed", "Arial Narrow", sans-serif;
+  --text: "IBM Plex Sans", system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 400 1.0625rem/1.6 var(--text);
+  font-variant-numeric: tabular-nums;
+}
+
+.wrap { max-width: var(--measure); margin: 0 auto; padding: 0 1.5rem; }
+.wide { margin-left: calc((var(--measure) - var(--wide)) / 2); margin-right: calc((var(--measure) - var(--wide)) / 2); }
+@media (max-width: 64rem) { .wide { margin-left: 0; margin-right: 0; } }
+
+a { color: var(--model); text-underline-offset: 0.18em; text-decoration-thickness: 1px; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 3px solid var(--model); outline-offset: 3px; border-radius: 2px; }
+
+.skip { position: absolute; left: -999px; top: 0; background: var(--ink); color: var(--paper); padding: 0.5rem 1rem; }
+.skip:focus { left: 1rem; top: 1rem; }
+
+/* ---------- Hero ---------- */
+.hero { padding-top: 5.5rem; padding-bottom: 3rem; }
+h1 {
+  font: 600 clamp(3rem, 9vw, 5.25rem)/0.95 var(--display);
+  letter-spacing: -0.02em;
+  margin: 0 0 1.25rem;
+}
+.lede { font-size: clamp(1.25rem, 2.6vw, 1.5rem); line-height: 1.4; margin: 0 0 0.75rem; max-width: 34rem; }
+.meta { color: var(--muted); margin: 0 0 2.5rem; }
+
+.hero-chart { margin-top: 0; margin-bottom: 0; }
+figure { margin: 2rem 0; }
+.chart { width: 100%; }
+.chart svg { display: block; width: 100%; height: auto; overflow: visible; }
+
+figcaption { color: var(--muted); font-size: 0.9375rem; margin-top: 0.75rem; }
+.hero-chart figcaption { display: flex; flex-wrap: wrap; gap: 0.5rem 1.75rem; }
+.key { display: inline-flex; align-items: center; gap: 0.5rem; }
+.key strong { color: var(--ink); font-weight: 600; }
+.swatch { display: inline-block; width: 1.25rem; height: 0; border-top: 2.5px solid; }
+.swatch.actual { border-color: var(--actual); width: 0.55rem; height: 0.55rem; border: 0; border-radius: 50%; background: var(--actual); }
+.swatch.model { border-color: var(--model); }
+.swatch.baseline { border-color: var(--baseline); border-top-style: dashed; }
+
+/* ---------- Chart marks ---------- */
+.grid line { stroke: var(--rule); stroke-width: 1; }
+.axis text { fill: var(--muted); font: 400 12px var(--text); }
+.axis .domain { stroke: #b9bec4; }
+.line-actual { fill: none; stroke: var(--actual); stroke-width: 1.5; stroke-opacity: 0.55; }
+.dot-actual { fill: var(--actual); }
+.line-model { fill: none; stroke: var(--model); stroke-width: 2.5; stroke-linejoin: round; }
+.line-baseline { fill: none; stroke: var(--baseline); stroke-width: 2; stroke-dasharray: 6 5; }
+.bar { fill: var(--model); }
+.bar-label { fill: var(--muted); font: 500 12.5px var(--text); }
+.ref-line { stroke: var(--muted); stroke-width: 1; stroke-dasharray: 4 4; }
+.ref-label { fill: var(--muted); font: 400 12px var(--text); }
+.hover-rule { stroke: var(--ink); stroke-width: 1; stroke-opacity: 0.35; }
+.hit { fill: transparent; cursor: crosshair; }
+.bar-hit { fill: transparent; }
+.bar-hit:hover + .bar, .bar.is-active { fill: #1f63b8; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .line-model.draw { stroke-dasharray: var(--len); stroke-dashoffset: var(--len); animation: draw 1.6s cubic-bezier(.3,.1,.3,1) .25s forwards; }
+  @keyframes draw { to { stroke-dashoffset: 0; } }
+}
+
+.tooltip {
+  position: fixed; z-index: 10; pointer-events: none;
+  background: var(--ink); color: var(--paper);
+  font-size: 0.8125rem; line-height: 1.45; padding: 0.5rem 0.65rem; border-radius: 4px;
+  max-width: 15rem;
+}
+.tooltip b { font-weight: 600; }
+
+/* ---------- Projects ---------- */
+.project { padding-top: 4rem; padding-bottom: 1rem; border-top: 1px solid var(--rule); }
+.project + .project { margin-top: 2rem; }
+h2 { font: 600 clamp(1.875rem, 4.5vw, 2.5rem)/1.1 var(--display); letter-spacing: -0.01em; margin: 0 0 0.5rem; }
+h3 { font: 600 1.25rem/1.3 var(--display); margin: 2rem 0 0.5rem; }
+.context { color: var(--muted); margin: 0 0 1.25rem; }
+p { margin: 0 0 1rem; }
+ul { padding-left: 1.2rem; margin: 0 0 1rem; }
+li { margin-bottom: 0.5rem; }
+li::marker { color: var(--muted); }
+
+/* The signature device: every number is shown with what it's compared to */
+.compare { margin: 2rem 0; display: grid; gap: 1.5rem; }
+.compare > div { display: grid; grid-template-columns: 7.5rem 1fr; column-gap: 1.25rem; align-items: baseline; }
+.compare dt { grid-column: 2; grid-row: 1; color: var(--muted); font-size: 0.9375rem; line-height: 1.35; }
+.compare dd { display: contents; }
+.compare .num {
+  grid-column: 1; grid-row: 1 / span 2;
+  font: 600 2.6rem/1 var(--display); letter-spacing: -0.02em; text-align: right;
+}
+.compare .vs { grid-column: 2; grid-row: 2; font-size: 1rem; border-left: 3px solid var(--baseline); padding-left: 0.6rem; margin-top: 0.3rem; }
+@media (max-width: 30rem) {
+  .compare > div { grid-template-columns: 1fr; }
+  .compare dt, .compare .num, .compare .vs { grid-column: 1; grid-row: auto; text-align: left; }
+}
+
+.links { margin-top: 1.5rem; font-weight: 500; }
+
+/* ---------- About and contact ---------- */
+.about { padding-top: 4rem; padding-bottom: 1rem; border-top: 1px solid var(--rule); margin-top: 3rem; }
+.contact { padding-top: 3rem; padding-bottom: 5rem; border-top: 1px solid var(--rule); margin-top: 3rem; }
+.contact-links { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 0.75rem 2rem; font-size: 1.125rem; font-weight: 500; }
+
+details.data { margin-top: 0.75rem; font-size: 0.875rem; color: var(--muted); }
+details.data summary { cursor: pointer; width: fit-content; }
+details.data table { border-collapse: collapse; margin-top: 0.5rem; }
+details.data th, details.data td { text-align: right; padding: 0.2rem 0.9rem 0.2rem 0; border-bottom: 1px solid var(--rule); }
+details.data th:first-child, details.data td:first-child { text-align: left; }
+details.data th { font-weight: 600; color: var(--ink); }
