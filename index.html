@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Luke Morris | Data Analytics Portfolio</title>
-  <meta name="description" content="Forecasting and predictive modeling projects by Luke Morris, Business Analytics student at Trinity University with minors in Data Science and Spanish.">
+  <meta name="description" content="Forecasting, predictive modeling, and database projects by Luke Morris, Business Analytics student at Trinity University with minors in Data Science and Spanish.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@400;500;600&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
@@ -59,10 +59,46 @@
       <p class="links"><a href="https://github.com/lukegm503-prog/sunoco-gasoline-demand-forecast">Code and full write-up on GitHub</a></p>
     </article>
 
+    <article class="project wrap" aria-labelledby="p3">
+      <h2 id="p3">Predicting FedEx shipping charges for a distributor</h2>
+      <p class="context">Final group project for BAT 3305, fall 2026. Python, for an anonymized auto-film company ("XYZ") that ships from San Antonio and Fullerton, California.</p>
+      <p>XYZ charges customers for shipping before FedEx sends the bill, so it needs to know what each package will cost, and which of its two warehouses should send it. Our team built two models separately and combined them. I built the FedEx rate card that both models start from, one of the two models, the final combination, and a quoting app. The professor scored the predictions on 2,807 packages we never saw.</p>
+
+      <figure class="wide" aria-labelledby="ship-cap">
+        <div class="chart" id="ship-chart" role="img" aria-label="Bar chart of average error on the unseen packages. A FedEx rate card built from XYZ's contract misses by 22.5 percent, my model by 18.0, my teammate's by 17.4, and the final combined prediction by 17.1."></div>
+        <figcaption id="ship-cap">Average error (MAPE) on the 2,807 unseen packages, as scored by the professor. Lower is better.</figcaption>
+        <details class="data"><summary>Show the numbers</summary><table id="ship-table"></table></details>
+      </figure>
+
+      <dl class="compare">
+        <div>
+          <dt>Final team prediction, average error on unseen packages</dt>
+          <dd><span class="num">17.1%</span><span class="vs">vs. 22.5% for a rate card built from XYZ's contract</span></dd>
+        </div>
+        <div>
+          <dt>My model alone, on the most recent training packages held out for testing</dt>
+          <dd><span class="num">11.4%</span><span class="vs">vs. 16.1% for the rate card alone</span></dd>
+        </div>
+        <div>
+          <dt>Miles saved by shipping every package from the nearer warehouse</dt>
+          <dd><span class="num">16.8%</span><span class="vs">21% of packages had shipped from the farther one</span></dd>
+        </div>
+      </dl>
+
+      <h3>What I did</h3>
+      <ul>
+        <li>Rebuilt FedEx's pricing from XYZ's contract: zones for both warehouses, dimensional weight, oversized and heavy-package fees, delivery-area surcharges, and fuel.</li>
+        <li>Noticed that XYZ's own quote, minus its 20% markup, is the exact FedEx charge on 38.5% of packages. My model first predicts whether a package is one of those, then predicts the rest with LightGBM.</li>
+        <li>Found a dangerous-goods fee of $105 to $115 hidden in XYZ's quotes for three hazardous products. Pricing those 9 test packages from the quote cut error by 0.25 points, more than three times the gain from combining the two models.</li>
+        <li>Built a Streamlit quoting app: customers get the recommended warehouse, a delivery date, and a price breakdown that adds up to the charge.</li>
+      </ul>
+      <p class="links"><a href="https://github.com/lukegm503-prog/xyz-shipping-cost-model">Code and full write-up on GitHub</a></p>
+    </article>
+
     <article class="project wrap" aria-labelledby="p2">
       <h2 id="p2">Predicting which admitted students will enroll</h2>
       <p class="context">Trinity University admissions data, about 15,000 admitted students from 2017 to 2021. Course project, later rebuilt.</p>
-      <p>Admissions offices need to know how many admitted students will actually enroll, and which ones are on the fence. I trained a random forest to predict who would enroll and used feature importance to rank the applicant characteristics that predict it best. I built the original model for a course, then rebuilt it after learning what it got wrong. The real data is confidential, so the public repo runs on a synthetic copy.</p>
+      <p>Admissions offices need to know how many admitted students will actually enroll, and which ones are on the fence. I trained a gradient boosting model to predict who would enroll and used feature importance to rank the applicant characteristics that predict it best. I built the original model for a course, then rebuilt it after learning what it got wrong. The real data is confidential, so the public repo runs on a synthetic copy.</p>
 
       <figure class="wide" aria-labelledby="dec-cap">
         <div class="chart" id="decile-chart" role="img" aria-label="Bar chart of the test set split into tenths by predicted likelihood. The top tenth enrolled at 77 percent, falling steadily to 1 percent in the bottom tenth, against 23 percent overall."></div>
@@ -93,6 +129,41 @@
         <li>Tested the model without race, religion, sex, and ethnicity. Accuracy was unchanged, so the recommended version leaves them out.</li>
       </ul>
       <p class="links"><a href="https://github.com/lukegm503-prog/trinity-admissions-yield">Code and full write-up on GitHub</a></p>
+    </article>
+
+    <article class="project wrap" aria-labelledby="p4">
+      <h2 id="p4">Designing a grocery chain database</h2>
+      <p class="context">Database design course, fall 2026. Built in PostgreSQL for a fictional ten-store chain called FreshCart Market.</p>
+      <p>FreshCart sells in store, for curbside pickup, and for delivery, and all three draw from the same shelves that supplier shipments refill. I turned that business description into requirements and ER models, then built the database in PostgreSQL with sample data, so a sale or a delivery in any channel updates the same store stock.</p>
+
+      <figure class="wide" aria-labelledby="er-cap">
+        <a href="assets/freshcart-er.png"><img class="diagram" src="assets/freshcart-er.png" width="2400" height="1517" alt="Logical ER diagram of the 13 FreshCart tables. Supplier, category, product, store, inventory, shipment, and shipment_item make up the supply chain; customer, sale, sale_item, mobile_order, coupon, and clipped_coupon make up the customer side, joined through store and product."></a>
+        <figcaption id="er-cap">The 13 tables. Supply chain in blue, customers and sales in orange; both meet at store and product. Select the diagram for full size.</figcaption>
+      </figure>
+
+      <dl class="compare">
+        <div>
+          <dt>Tests that try to break a business rule or check the data</dt>
+          <dd><span class="num">25</span><span class="vs">all pass, from overselling stock to receiving a shipment twice</span></dd>
+        </div>
+        <div>
+          <dt>Products under 20 units in the store reorder report</dt>
+          <dd><span class="num">18</span><span class="vs">7 already covered by open shipments, 11 that need an order</span></dd>
+        </div>
+        <div>
+          <dt>Received supplier shipments that arrived late</dt>
+          <dd><span class="num">3</span><span class="vs">out of 6 received; the report ranks the worst suppliers first</span></dd>
+        </div>
+      </dl>
+
+      <h3>What I did</h3>
+      <ul>
+        <li>Enforced the business rules in the database itself with 54 constraints. Stock can't go below zero, an open order can't show a received date, and only members can order pickup or delivery.</li>
+        <li>Wrote two triggers for a rule that spans tables: only delivery orders carry an address, and a sale's channel can't change in a way that breaks it.</li>
+        <li>Wrote out each business event, from a supplier order to a delivery, as one transaction, so stock and order status never disagree.</li>
+        <li>Wrote three reports a manager can act on: what to reorder at each store, which suppliers deliver late, and demand by store and channel after coupons.</li>
+      </ul>
+      <p class="links"><a href="https://github.com/lukegm503-prog/freshcart-database">SQL and design documents on GitHub</a></p>
     </article>
 
     <section class="about wrap" aria-labelledby="about">

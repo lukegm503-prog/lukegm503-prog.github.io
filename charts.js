@@ -1,4 +1,4 @@
-// Two hand-built SVG charts with hover tooltips. No libraries, so the site loads instantly.
+// Hand-built SVG charts with hover tooltips. No libraries, so the site loads instantly.
 const NS = "http://www.w3.org/2000/svg";
 const tip = document.getElementById("tooltip");
 
@@ -12,6 +12,13 @@ const GAS = {
 // Admissions test set: actual enrollment rate (%) by tenth of predicted likelihood
 const DECILES = [394/515, 253/514, 192/514, 125/514, 82/514, 42/515, 31/514, 24/514, 22/514, 5/515].map((r) => r * 100);
 const OVERALL = 1170 / 5143 * 100;
+// Shipping project: MAPE on the professor's 2,807 unseen Test packages
+const SHIP = [
+  { label: "FedEx rate card from XYZ's contract", v: 22.54, cls: "bar-baseline" },
+  { label: "My model alone", v: 17.99, cls: "bar-context" },
+  { label: "Teammate's model alone", v: 17.40, cls: "bar-context" },
+  { label: "Final: both models + hazmat rule", v: 17.08, cls: "bar", strong: true },
+];
 
 const el = (tag, attrs = {}, parent) => {
   const n = document.createElementNS(NS, tag);
@@ -119,19 +126,57 @@ function decileChart(host) {
   el("text", { x: W - m.r, y: H - 4, "text-anchor": "end", class: "ref-label" }, axis).textContent = "Least likely";
 }
 
+function shipChart(host) {
+  host.innerHTML = "";
+  const W = host.clientWidth, narrow = W < 560;
+  const rowH = narrow ? 52 : 40, labelW = narrow ? 0 : 250;
+  const m = { t: 8, r: 56, b: 28, l: narrow ? 0 : labelW };
+  const H = m.t + m.b + rowH * SHIP.length;
+  const svg = el("svg", { viewBox: `0 0 ${W} ${H}`, "aria-hidden": "true" }, host);
+  const x = (v) => m.l + (v / 25) * (W - m.l - m.r);
+
+  const grid = el("g", { class: "grid" }, svg), axis = el("g", { class: "axis" }, svg);
+  for (let v = 0; v <= 25; v += 5) {
+    el("line", { x1: x(v), x2: x(v), y1: m.t, y2: H - m.b }, grid);
+    el("text", { x: x(v), y: H - 8, "text-anchor": "middle" }, axis).textContent = v + "%";
+  }
+  SHIP.forEach((d, i) => {
+    const top = m.t + i * rowH, bh = narrow ? 14 : 16;
+    const by = narrow ? top + rowH - bh - 8 : top + (rowH - bh) / 2;
+    const g = el("g", {}, svg);
+    const hit = el("rect", { x: 0, y: top, width: W, height: rowH, class: "bar-hit" }, g);
+    // Square end on the axis, rounded data end
+    const x0 = x(0), x1 = x(d.v), r = 3;
+    const bar = el("path", { d: `M${x0},${by}H${x1 - r}Q${x1},${by} ${x1},${by + r}V${by + bh - r}Q${x1},${by + bh} ${x1 - r},${by + bh}H${x0}Z`, class: d.cls }, g);
+    const lab = el("text", narrow ? { x: x0, y: by - 6, class: "row-label" } : { x: m.l - 12, y: by + bh / 2 + 4.5, "text-anchor": "end", class: "row-label" }, g);
+    lab.textContent = d.label;
+    const val = el("text", { x: x1 + 8, y: by + bh / 2 + 4.5, class: "bar-label" }, g);
+    val.textContent = d.v.toFixed(2) + "%";
+    if (d.strong) { lab.classList.add("strong"); val.classList.add("strong"); }
+    hit.addEventListener("pointermove", (e) => {
+      const gap = SHIP[0].v - d.v;
+      showTip(`<b>${d.label}</b><br>${d.v.toFixed(2)}% average error` + (i ? `<br>${gap.toFixed(2)} points below the rate card` : ""), e.clientX, e.clientY);
+    });
+    hit.addEventListener("pointerleave", hideTip);
+  });
+}
+
+const shipHost = document.getElementById("ship-chart");
 const gasHost = document.getElementById("gas-chart");
 const decHost = document.getElementById("decile-chart");
 gasChart(gasHost, true);
 decileChart(decHost);
+if (shipHost) shipChart(shipHost);
 let lastW = window.innerWidth;
 window.addEventListener("resize", () => {
   if (window.innerWidth === lastW) return;
   lastW = window.innerWidth;
   gasChart(gasHost, false);
   decileChart(decHost);
+  if (shipHost) shipChart(shipHost);
 });
 
-// Accessible table views of both charts
+// Accessible table views of the charts
 function fillTable(id, head, rows) {
   const t = document.getElementById(id);
   if (!t) return;
@@ -141,3 +186,4 @@ function fillTable(id, head, rows) {
 fillTable("gas-table", ["Week ending", "Actual", "Forecast", "Baseline"],
   GAS.dates.map((d, i) => [monthName(d), fmt(GAS.actual[i]), fmt(GAS.model[i]), fmt(GAS.baseline[i])]));
 fillTable("decile-table", ["Tenth (1 = most likely)", "Enrolled"], DECILES.map((v, i) => [i + 1, v.toFixed(1) + "%"]));
+fillTable("ship-table", ["Prediction", "Average error"], SHIP.map((d) => [d.label, d.v.toFixed(2) + "%"]));

@@ -115,6 +115,12 @@ li::marker { color: var(--muted); }
 
 .links { margin-top: 1.5rem; font-weight: 500; }
 
+.diagram { display: block; width: 100%; height: auto; background: #fff; border: 1px solid var(--rule); border-radius: 4px; }
+.bar-baseline { fill: var(--baseline); }
+.bar-context { fill: var(--actual); fill-opacity: 0.55; }
+.row-label { fill: var(--ink); font: 400 13.5px var(--text); }
+.row-label.strong, .bar-label.strong { font-weight: 600; fill: var(--ink); }
+
 /* ---------- About and contact ---------- */
 .about { padding-top: 4rem; padding-bottom: 1rem; border-top: 1px solid var(--rule); margin-top: 3rem; }
 .contact { padding-top: 3rem; padding-bottom: 5rem; border-top: 1px solid var(--rule); margin-top: 3rem; }

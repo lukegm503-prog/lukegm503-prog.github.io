@@ -4,4 +4,5 @@ Source for my portfolio at https://lukegm503-prog.github.io. Plain HTML, CSS, an
 
 - `index.html`: page content
 - `styles.css`: layout and type
-- `charts.js`: the two charts, drawn as SVG from data at the top of the file
+- `charts.js`: the charts, drawn as SVG from data at the top of the file
+- `assets/`: images, such as the FreshCart ER diagram
